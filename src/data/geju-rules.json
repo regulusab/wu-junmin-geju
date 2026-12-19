@@ -1,0 +1,2245 @@
+{
+  "meta": {
+    "project": "吳俊民命理格局研究",
+    "bookTitle": "命理新論（原名：命理學函授講義）上、中、下三冊",
+    "author": "吳俊民（號若萍）",
+    "firstEditionYear": 1963,
+    "companionBook": "命理新論實例（附紫白訣闡微，1983年初版，357則）",
+    "totalChapters": 32,
+    "totalSections": 116,
+    "version": "1.0.0",
+    "generatedDate": "2026-12-19",
+    "chartEnginePolicy": {
+      "timeSystem": "地方平時（LMT），不扣夏令時、不額外做真太陽時偏移",
+      "dayBoundary": "0:00 換日（子正）",
+      "yearBoundary": "立春換年柱（依老師既有排盤口徑；註：吳俊民《命理新論》上冊頁64曾主張冬至換年柱，本站僅作學術附註，不改動排盤口徑）",
+      "solarTermsSource": "JPL DE421 星曆（1900–2050），交節氣時刻換算為出生地地方平時（UT + 經度×4分）",
+      "solarTermsDataFile": "bazi-ref/de421-terms.json",
+      "westOf70ELine": "東經 70° 以西（lon < 70）日柱干支進一位，日期與農曆日序不動；時柱依進位後日干以五鼠遁重新推算（晚子時 23:00–24:00 依含進位之次日干推算）",
+      "supportedInputs": [
+        "命造代碼：年月日-時分-性別-出生地-姓名（第四欄為出生地）",
+        "國曆出生年月日時分＋性別＋出生地",
+        "直接輸入四柱干支（年、月、日、時柱）＋性別"
+      ]
+    },
+    "verificationLegend": {
+      "chapter_verified_details_pending": "章節已核實・原書細目待核（對應《命理新論》第17、21–24章已核實之普通／特別格局大架構與吳氏所宗子平經典核心規則；因未取得紙本原頁，書中116節確切節名與個別條文門檻仍標註來源待核）",
+      "unverified": "來源待核（見於吳氏自序輯錄之《淵海子平》《三命通會》《神峰通考》《滴天髓》《命理約言》等古籍，惟尚未能直接核對《命理新論》第23章原頁確認是否收錄或批駁）"
+    },
+    "referenceUrls": [
+      "http://www.wsdoc.cn/article.asp?id=4485",
+      "https://www.sanmin.com.tw/product/index/000394691",
+      "https://www.chinyuan.com.tw/promote_book/more?id=76",
+      "https://www.ncc.com.tw/books/goods.php?id=4156",
+      "https://www.xinyibooks.net/goods-1341.html",
+      "https://www.xinyi.hk/goods-4261.html",
+      "https://www.sanmin.com.tw/product/index/004396781",
+      "https://books.google.com/books/about/%E5%91%BD%E7%90%86%E6%96%B0%E8%AB%96.html?id=thF7swEACAAJ",
+      "http://allantong2013.blogspot.com/2019/11/blog-post_71.html"
+    ]
+  },
+  "evaluationPipeline": {
+    "description": "格局判定優先順序：先檢核特別格局（化氣格 → 專旺格 → 從格 → 兩神成象格），不合特別格局則依月令取格法判定普通格局（正格），最後獨立檢視傳統雜格／外格候選清單（標註來源待核，不覆蓋主格）。",
+    "steps": [
+      {
+        "order": 1,
+        "stage": "special_huaqi",
+        "label": "化氣格檢核",
+        "rule": "日干與月干或時干構成五合（甲己、乙庚、丙辛、丁壬、戊癸），且化神得月令或地支成局、無剋化神之神透干緊剋、無爭合妒合破化，分真化與假化。"
+      },
+      {
+        "order": 2,
+        "stage": "special_zhuanwang",
+        "label": "專旺格（一行得氣）檢核",
+        "rule": "日主得月令當旺且地支三會或三合日主五行成局（土局需四庫齊或三土以上當令），全盤比劫印星佔壓倒性優勢，無官殺破局（若有微官殺被合去或無根虛浮則論假專旺或降格）。"
+      },
+      {
+        "order": 3,
+        "stage": "special_cong",
+        "label": "從格檢核",
+        "rule": "日主失令且四柱地支無本氣根（真從無任何比劫印星生扶；假從容許一處微根被合沖剋盡或印比虛浮無力），依全盤主導旺勢區分從財、從官、從殺、從兒、從勢；若日主極旺而滿盤比劫印星但不符五專旺地支局，則檢核從旺／從強。"
+      },
+      {
+        "order": 4,
+        "stage": "special_liangshen",
+        "label": "兩神成象格檢核（來源待核）",
+        "rule": "四柱干支五行僅集中於兩種五行且勢力大體均停（相生或相剋有情），無第三種五行有力混雜破局。"
+      },
+      {
+        "order": 5,
+        "stage": "ordinary_yueling",
+        "label": "普通格局（月令取格法）",
+        "rule": "若非特別格局，依月支藏干取格：(1) 月支本氣若為比肩（臨官）或陽干劫財（帝旺）則立建祿格或月刃格（兼註月令透出他神之正格）；(2) 否則優先取月支本氣透干者（日主不計）；(3) 次取中氣、餘氣透干者（多干齊透則依本氣優先、通根有力者為主，其餘列為兼格）；(4) 若藏干全不透干，則取月支本氣立格。"
+      },
+      {
+        "order": 6,
+        "stage": "misc_candidates",
+        "label": "傳統雜格／外格檢視（來源待核）",
+        "rule": "獨立掃描14種傳統子平雜格條件，若符合則作為「附參考：傳統雜格（《命理新論》原書收錄待核）」列出，不取代主格。"
+      }
+    ],
+    "strengthModelNote": "日干旺衰（第十八章）採得令（月支權重40%）、得地（年日時支藏干通根權重35%）、得勢（天干比劫印星權重25%）之綜合評分，並檢核刑沖合化對根氣的損益。"
+  },
+  "patterns": [
+    {
+      "id": "zhengguan",
+      "name": "正官格",
+      "aliases": [
+        "官星格"
+      ],
+      "category": "普通格局",
+      "subcategory": "八正格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十一章 普通格局的用神及其喜忌",
+        "第二十二章 普通格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "ordinary_yueling",
+        "targetTenGod": "正官",
+        "yuelingConditions": [
+          "月支本氣為日主之正官（不論透干與否，透干更清純）",
+          "或月支藏干（中氣／餘氣）含正官且透出於年、月、時天干，且本氣未另透干奪格"
+        ],
+        "subtypes": [
+          {
+            "name": "財旺生官",
+            "condition": "格成正官，四柱見正偏財生助官星且身能任財官"
+          },
+          {
+            "name": "官印相生",
+            "condition": "格成正官，見正偏印化官生身，官印不相礙"
+          },
+          {
+            "name": "佩印護官",
+            "condition": "官格見傷官，得印星制傷護官"
+          }
+        ]
+      },
+      "formationConditions": [
+        "正官清純一位（不雜七殺），通根月令或得財星生助",
+        "日主中和偏旺能任官星，或身弱有印星通關化官生身",
+        "無傷官貼身直剋，無重刑沖破月令官星根氣"
+      ],
+      "breakingConditions": [
+        "傷官透干緊剋正官且無印星制傷、無財星通關（傷官見官）",
+        "官殺混雜且無合殺留官或制殺之救應",
+        "月令官支遭鄰支嚴重刑沖破害而根氣盡失"
+      ],
+      "rescueConditions": [
+        "見傷官而有正印透干制傷護官",
+        "見傷官而有財星透出化傷生官",
+        "官殺混雜而有天干五合（合去七殺留正官）"
+      ],
+      "favorableUnfavorableSummary": "正官為約束與貴氣之星，喜身旺配財生官，或身弱配印化官；忌傷官直剋、官殺混雜及月令遭刑沖。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "qisha",
+      "name": "七殺格",
+      "aliases": [
+        "偏官格",
+        "七煞格"
+      ],
+      "category": "普通格局",
+      "subcategory": "八正格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十一章 普通格局的用神及其喜忌",
+        "第二十二章 普通格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "ordinary_yueling",
+        "targetTenGod": "七殺",
+        "yuelingConditions": [
+          "月支本氣為日主之七殺",
+          "或月支中氣／餘氣為七殺並透出天干，且本氣未另透干"
+        ],
+        "subtypes": [
+          {
+            "name": "食神制殺",
+            "condition": "七殺當令，見食神有力制伏七殺，且無梟印奪食"
+          },
+          {
+            "name": "殺印相生",
+            "condition": "七殺當令，見印星化殺生身，且無重財破印"
+          },
+          {
+            "name": "陽刃駕殺",
+            "condition": "日主得刃旺相，以陽刃合殺或敵殺"
+          },
+          {
+            "name": "合殺留官",
+            "condition": "官殺並見，天干合去七殺而留正官清用"
+          }
+        ]
+      },
+      "formationConditions": [
+        "七殺為攻身之凶神，必以「有制」或「有化」成格",
+        "身旺殺旺喜食神制殺；身弱殺旺喜印星化殺生身；殺輕身重喜財滋弱殺"
+      ],
+      "breakingConditions": [
+        "身弱殺重無印無食，且見財星黨殺攻身",
+        "食神制殺格遇偏印（梟神）透干奪食，又無財星解救",
+        "殺印相生格遇重財壞印，或制化兩立互相掣肘（如食印並透相戰）"
+      ],
+      "rescueConditions": [
+        "梟神奪食時得偏財制梟護食（但需防財黨殺過重）",
+        "殺重身輕遇印星透干有力化殺",
+        "官殺混雜得干合去殺"
+      ],
+      "favorableUnfavorableSummary": "七殺須逆用（制、化、合），制化得宜反成大權威；忌制化兩敗、財黨旺殺攻弱身及梟印奪食。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "zhengcai",
+      "name": "正財格",
+      "aliases": [
+        "財格"
+      ],
+      "category": "普通格局",
+      "subcategory": "八正格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十一章 普通格局的用神及其喜忌",
+        "第二十二章 普通格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "ordinary_yueling",
+        "targetTenGod": "正財",
+        "yuelingConditions": [
+          "月支本氣為日主之正財",
+          "或月支中氣／餘氣為正財並透出天干，且本氣未另透干"
+        ],
+        "subtypes": [
+          {
+            "name": "財旺生官",
+            "condition": "財格透官星，身旺能任財官"
+          },
+          {
+            "name": "食神生財",
+            "condition": "財格見食傷生財，日主有根能任"
+          },
+          {
+            "name": "財格佩印",
+            "condition": "財多身弱，見印星生身且財印不相緊剋"
+          }
+        ]
+      },
+      "formationConditions": [
+        "日主健旺能勝財，財星通根有氣",
+        "或見官星護財制比劫，或見食傷生財流通",
+        "身弱財旺者須有比劫分財或印星生身（且財不壞印）"
+      ],
+      "breakingConditions": [
+        "比劫林立爭財，而原局無官殺制比劫、無食傷化比劫生財",
+        "身極弱而財官並旺（富屋貧人），又無印比幫身",
+        "財星遭重沖合化失其財用"
+      ],
+      "rescueConditions": [
+        "比劫奪財時透正官或七殺制伏比劫",
+        "比劫奪財時透食神傷官洩比生財",
+        "身弱財旺得比劫通根助身任財"
+      ],
+      "favorableUnfavorableSummary": "正財宜順用，首重日主能任；身旺喜食傷生財或財生官，身弱喜比劫助身或印星護身，忌比劫無制奪財。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "piancai",
+      "name": "偏財格",
+      "aliases": [
+        "財格"
+      ],
+      "category": "普通格局",
+      "subcategory": "八正格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十一章 普通格局的用神及其喜忌",
+        "第二十二章 普通格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "ordinary_yueling",
+        "targetTenGod": "偏財",
+        "yuelingConditions": [
+          "月支本氣為日主之偏財",
+          "或月支中氣／餘氣為偏財並透出天干，且本氣未另透干"
+        ],
+        "subtypes": [
+          {
+            "name": "食傷生財",
+            "condition": "偏財得食傷源頭生助，身旺任財"
+          },
+          {
+            "name": "財旺生官",
+            "condition": "偏財生官殺，身強任之"
+          },
+          {
+            "name": "財格用印",
+            "condition": "身弱偏財旺，印比輔身且財印分位不礙"
+          }
+        ]
+      },
+      "formationConditions": [
+        "日主有根能任財，偏財得令或通根有力",
+        "無比劫明透奪財，或有官殺／食傷護財"
+      ],
+      "breakingConditions": [
+        "劫財比肩透干有力爭財而無官殺制之、無食傷化之",
+        "財重身輕全無比印生扶"
+      ],
+      "rescueConditions": [
+        "見官殺制劫護財",
+        "見食傷化劫生財"
+      ],
+      "favorableUnfavorableSummary": "偏財主流通與外財，喜身旺、食傷生助及官星護財；最忌劫財無制分奪。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "zhengyin",
+      "name": "正印格",
+      "aliases": [
+        "印綬格"
+      ],
+      "category": "普通格局",
+      "subcategory": "八正格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十一章 普通格局的用神及其喜忌",
+        "第二十二章 普通格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "ordinary_yueling",
+        "targetTenGod": "正印",
+        "yuelingConditions": [
+          "月支本氣為日主之正印",
+          "或月支中氣／餘氣為正印並透出天干，且本氣未另透干"
+        ],
+        "subtypes": [
+          {
+            "name": "官印相生",
+            "condition": "印格透正官生印，無財壞印"
+          },
+          {
+            "name": "殺印相生",
+            "condition": "印格見七殺生印，化殺為權"
+          },
+          {
+            "name": "印旺用食傷",
+            "condition": "印多身旺，以食神傷官洩秀"
+          },
+          {
+            "name": "貪財壞印（破格）",
+            "condition": "印輕而重財透干直剋印星，無官比解救"
+          }
+        ]
+      },
+      "formationConditions": [
+        "印星當令清純，見官殺生印（身弱至中和）或見食傷洩秀（身印俱旺）",
+        "財星不直接破印，或有官星化財生印、比劫制財護印"
+      ],
+      "breakingConditions": [
+        "印輕財重，財星緊剋印星且無官通關、無比劫救印（貪財壞印）",
+        "印重疊滿盤而全無財星損印或食傷洩秀（母慈滅子／身旺無依）"
+      ],
+      "rescueConditions": [
+        "財壞印時有官星透干化財生印",
+        "財壞印時有比劫制財護印",
+        "印重身旺時有適度財星損印或食傷吐秀"
+      ],
+      "favorableUnfavorableSummary": "正印宜順用，身弱喜官殺生印，身印太旺則反喜食傷洩秀或適度財星裁印；忌印輕遇重財直破。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "pianyin",
+      "name": "偏印格",
+      "aliases": [
+        "梟神格",
+        "倒食格"
+      ],
+      "category": "普通格局",
+      "subcategory": "八正格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十一章 普通格局的用神及其喜忌",
+        "第二十二章 普通格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "ordinary_yueling",
+        "targetTenGod": "偏印",
+        "yuelingConditions": [
+          "月支本氣為日主之偏印",
+          "或月支中氣／餘氣為偏印並透出天干，且本氣未另透干"
+        ],
+        "subtypes": [
+          {
+            "name": "偏印用財",
+            "condition": "偏印旺相，見偏財制伏偏印使不過亢"
+          },
+          {
+            "name": "偏印化殺",
+            "condition": "身弱殺旺，以偏印化殺生身"
+          },
+          {
+            "name": "梟印奪食（破格）",
+            "condition": "偏印重而見食神無財救應"
+          }
+        ]
+      },
+      "formationConditions": [
+        "偏印旺相宜見偏財裁制，或身弱配七殺成殺印相生",
+        "若用傷官洩秀則不忌偏印（偏印不奪傷官）"
+      ],
+      "breakingConditions": [
+        "偏印旺且見食神透干而無財星制梟（梟神奪食）",
+        "印弱而重財破印無救"
+      ],
+      "rescueConditions": [
+        "見偏財制偏印護食神",
+        "用傷官替代食神洩秀"
+      ],
+      "favorableUnfavorableSummary": "偏印須視旺衰與配神：旺則喜偏財制伏或傷官洩秀，弱則喜殺生印；忌梟旺奪食無財解救。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "shishen",
+      "name": "食神格",
+      "aliases": [
+        "壽星格"
+      ],
+      "category": "普通格局",
+      "subcategory": "八正格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十一章 普通格局的用神及其喜忌",
+        "第二十二章 普通格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "ordinary_yueling",
+        "targetTenGod": "食神",
+        "yuelingConditions": [
+          "月支本氣為日主之食神",
+          "或月支中氣／餘氣為食神並透出天干，且本氣未另透干"
+        ],
+        "subtypes": [
+          {
+            "name": "食神生財",
+            "condition": "身旺食神生財，無梟印奪食"
+          },
+          {
+            "name": "食神制殺",
+            "condition": "食神配七殺，制殺有力且無財黨殺、無梟奪食"
+          },
+          {
+            "name": "食神吐秀",
+            "condition": "日主旺相，食神清純洩秀"
+          }
+        ]
+      },
+      "formationConditions": [
+        "日主健旺能洩，食神得令通根",
+        "配財成食神生財，或配殺成食神制殺",
+        "不見偏印（梟神）透干奪食"
+      ],
+      "breakingConditions": [
+        "偏印透干有力緊剋食神且無財星制梟（梟神奪食）",
+        "身弱食傷過重洩氣太過而無比劫或正印適度幫身",
+        "食神制殺格又見重財化食生殺"
+      ],
+      "rescueConditions": [
+        "見偏財制偏印護食神",
+        "身弱食重見比劫助身任食"
+      ],
+      "favorableUnfavorableSummary": "食神為福壽洩秀之吉神，宜順用生財或逆用制殺；最忌梟印奪食及身弱洩氣太過。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "shangguan",
+      "name": "傷官格",
+      "aliases": [],
+      "category": "普通格局",
+      "subcategory": "八正格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十一章 普通格局的用神及其喜忌",
+        "第二十二章 普通格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "ordinary_yueling",
+        "targetTenGod": "傷官",
+        "yuelingConditions": [
+          "月支本氣為日主之傷官",
+          "或月支中氣／餘氣為傷官並透出天干，且本氣未另透干"
+        ],
+        "subtypes": [
+          {
+            "name": "傷官佩印",
+            "condition": "傷官旺相而日主偏弱或需裁制，透正印制傷生身"
+          },
+          {
+            "name": "傷官生財",
+            "condition": "日主有根，傷官生財流通無礙"
+          },
+          {
+            "name": "傷官駕殺",
+            "condition": "傷官制伏七殺，殺傷平衡"
+          },
+          {
+            "name": "傷官傷盡",
+            "condition": "四柱干支全無一點正官，傷官清純配財或配印"
+          },
+          {
+            "name": "傷官見官（破格警訊）",
+            "condition": "傷官格見正官透干且無財通關、無印制傷（金水傷官調候見官除外）"
+          }
+        ]
+      },
+      "formationConditions": [
+        "傷官須逆用或化用：身旺喜傷官生財，身弱傷旺喜傷官佩印，見殺則傷官駕殺",
+        "若全無官星為「傷官傷盡」，清純為美"
+      ],
+      "breakingConditions": [
+        "傷官見官而無財星化傷生官、無印星制傷護官（註：冬月金水傷官喜見官星調候者另論）",
+        "傷官佩印格遇重財壞印",
+        "傷官生財格遇重印奪傷"
+      ],
+      "rescueConditions": [
+        "傷官見官得財星通關（傷生財、財生官）",
+        "傷官見官得印星制傷護官（且財不壞印）"
+      ],
+      "favorableUnfavorableSummary": "傷官氣銳才華橫溢，成格重在佩印制之或生財化之；忌無救之傷官見官與印財交戰。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "jianlu",
+      "name": "建祿格",
+      "aliases": [
+        "月祿格",
+        "祿劫格"
+      ],
+      "category": "普通格局",
+      "subcategory": "祿刃格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十一章 普通格局的用神及其喜忌",
+        "第二十二章 普通格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "ordinary_yueling",
+        "targetTenGod": "比肩",
+        "dayMasterMonthPairs": [
+          "甲寅",
+          "乙卯",
+          "丙巳",
+          "丁午",
+          "戊巳",
+          "己午",
+          "庚申",
+          "辛酉",
+          "壬亥",
+          "癸子"
+        ],
+        "yuelingConditions": [
+          "月支為日主之臨官（建祿），即甲寅、乙卯、丙巳、丁午、戊巳、己午、庚申、辛酉、壬亥、癸子（註：土寄火宮，戊巳己午亦有兼論印祿之別）"
+        ],
+        "subtypes": [
+          {
+            "name": "建祿用官",
+            "condition": "月令建祿，四柱透官星且有財印相輔"
+          },
+          {
+            "name": "建祿用財",
+            "condition": "月令建祿，透財星並有食傷生財"
+          },
+          {
+            "name": "建祿用殺",
+            "condition": "月令建祿，透七殺且有食神制殺或印化殺"
+          },
+          {
+            "name": "建祿用食傷",
+            "condition": "月令建祿，日主旺相以食傷洩秀生財"
+          }
+        ]
+      },
+      "formationConditions": [
+        "月令建祿本身不作單一用神，必須於四柱天干地支尋財、官、殺、食傷為用",
+        "身旺任財官食傷，財官有根不被比劫合奪或刑沖破盡"
+      ],
+      "breakingConditions": [
+        "滿盤比劫印星，全無財官食傷可用（又不成專旺格），或唯一財官遭比劫爭奪／沖剋盡淨",
+        "用官而見傷官破官，用財而比劫林立無食傷官殺解救"
+      ],
+      "rescueConditions": [
+        "用官遇傷得印星制傷護官",
+        "用財遇比劫得官殺制比或食傷化比生財"
+      ],
+      "favorableUnfavorableSummary": "建祿格日主得令，貴在「月令無用、四柱尋用」，喜財、官、殺、食傷透出有力；忌比劫過重而無財官食傷疏導。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "yueren",
+      "name": "月刃格",
+      "aliases": [
+        "陽刃格",
+        "羊刃格",
+        "月劫格"
+      ],
+      "category": "普通格局",
+      "subcategory": "祿刃格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十一章 普通格局的用神及其喜忌",
+        "第二十二章 普通格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核（五陽干帝旺為陽刃，陰干月劫常附論於祿刃）。",
+      "detectionRules": {
+        "type": "ordinary_yueling",
+        "targetTenGod": "劫財",
+        "dayMasterMonthPairs": [
+          "甲卯",
+          "丙午",
+          "戊午",
+          "庚酉",
+          "壬子"
+        ],
+        "yinMonthJiePairs": [
+          "乙寅",
+          "丁巳",
+          "己巳",
+          "辛申",
+          "癸亥"
+        ],
+        "yuelingConditions": [
+          "五陽干生於帝旺月支：甲卯、丙午、戊午、庚酉、壬子（正宗陽刃／月刃格）",
+          "五陰干生於月支本氣為劫財者（乙寅、丁巳、己巳、辛申、癸亥）可附論月劫格"
+        ],
+        "subtypes": [
+          {
+            "name": "陽刃駕殺",
+            "condition": "月刃當令，透七殺有力制刃，刃殺兩停"
+          },
+          {
+            "name": "陽刃用官",
+            "condition": "月刃當令，透正官制刃，喜財印相輔"
+          },
+          {
+            "name": "陽刃用食傷",
+            "condition": "月刃無官殺，以食傷洩秀生財"
+          }
+        ]
+      },
+      "formationConditions": [
+        "陽刃剛烈旺極，首喜官殺制伏（尤喜七殺成陽刃駕殺），刃殺勢均力敵",
+        "無官殺則喜食傷有力洩秀並生財"
+      ],
+      "breakingConditions": [
+        "無官殺制刃亦無食傷洩秀，僅見孤財被刃爭奪（羊刃奪財）",
+        "月令陽刃遭鄰支重沖（羊刃逢沖）而無合解",
+        "用官制刃卻見傷官破官"
+      ],
+      "rescueConditions": [
+        "透七殺或正官有力制刃",
+        "見食傷化刃生財且財不直觸刃鋒"
+      ],
+      "favorableUnfavorableSummary": "月刃氣勢剛猛，須以官殺鍛鍊或食傷吐秀；忌見無護孤財、無制滿盤印比及月刃逢重沖。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "quzhi",
+      "name": "曲直仁壽格",
+      "aliases": [
+        "曲直格",
+        "木專旺格"
+      ],
+      "category": "特別格局",
+      "subcategory": "專旺格（一行得氣）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "special_zhuanwang",
+        "dayMasters": [
+          "甲",
+          "乙"
+        ],
+        "dominantElement": "木",
+        "requiredMonthBranches": [
+          "寅",
+          "卯",
+          "辰",
+          "亥",
+          "未"
+        ],
+        "branchFormations": [
+          "寅卯辰三會木局",
+          "亥卯未三合木局"
+        ],
+        "minDominantSupportRatio": 0.75,
+        "forbiddenElements": [
+          "金"
+        ],
+        "allowedHelperElements": [
+          "水",
+          "火"
+        ]
+      },
+      "formationConditions": [
+        "日干為甲木或乙木，生於木旺之月（寅卯為主，亥辰未成木局亦可）",
+        "地支見亥卯未三合木局或寅卯辰三會木局（至少木勢專旺）",
+        "四柱不見金（官殺）透干或地支有強根破木局；見水生木或見火洩秀（木火通明）更佳"
+      ],
+      "breakingConditions": [
+        "庚辛申酉金星透干有力或地支成金局直剋木氣（犯旺）",
+        "土財過重無火通關而逆木之勢"
+      ],
+      "rescueConditions": [
+        "微見一點金星無根虛浮，被火制伏或被合化不傷木氣（可論假曲直）"
+      ],
+      "favorableUnfavorableSummary": "順其木之旺勢，最喜水生木、木助木、火洩秀（木火通明）；最忌金星破局犯旺，次忌重土耗逆。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "yanshang",
+      "name": "炎上格",
+      "aliases": [
+        "火專旺格"
+      ],
+      "category": "特別格局",
+      "subcategory": "專旺格（一行得氣）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "special_zhuanwang",
+        "dayMasters": [
+          "丙",
+          "丁"
+        ],
+        "dominantElement": "火",
+        "requiredMonthBranches": [
+          "巳",
+          "午",
+          "未",
+          "寅",
+          "戌"
+        ],
+        "branchFormations": [
+          "巳午未三會火局",
+          "寅午戌三合火局"
+        ],
+        "minDominantSupportRatio": 0.75,
+        "forbiddenElements": [
+          "水"
+        ],
+        "allowedHelperElements": [
+          "木",
+          "土"
+        ]
+      },
+      "formationConditions": [
+        "日干為丙火或丁火，生於火旺之月（巳午為主，寅未戌成火局亦可）",
+        "地支見寅午戌三合火局或巳午未三會火局",
+        "四柱不見壬癸亥子水星有力破火；見木生火或土洩火秀為佳"
+      ],
+      "breakingConditions": [
+        "壬癸亥子水星透干通根直激火炎（水火相激犯旺）",
+        "重金（財）無土通關而逆火勢"
+      ],
+      "rescueConditions": [
+        "微見一點水星虛浮無根且被土制或合去（假炎上）"
+      ],
+      "favorableUnfavorableSummary": "順火之炎上之勢，喜木生火、火比助、土洩秀（火土傷官吐秀）；最忌水星犯旺激怒。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "jiase",
+      "name": "稼穡格",
+      "aliases": [
+        "土專旺格"
+      ],
+      "category": "特別格局",
+      "subcategory": "專旺格（一行得氣）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "special_zhuanwang",
+        "dayMasters": [
+          "戊",
+          "己"
+        ],
+        "dominantElement": "土",
+        "requiredMonthBranches": [
+          "辰",
+          "戌",
+          "丑",
+          "未"
+        ],
+        "branchFormations": [
+          "辰戌丑未四庫土旺（至少三支屬土或火土專旺）"
+        ],
+        "minDominantSupportRatio": 0.75,
+        "forbiddenElements": [
+          "木"
+        ],
+        "allowedHelperElements": [
+          "火",
+          "金"
+        ]
+      },
+      "formationConditions": [
+        "日干為戊土或己土，生於辰、戌、丑、未四季土月",
+        "地支土旺成勢（四庫齊全或三支以上為辰戌丑未，且天干多土火）",
+        "四柱不見甲乙寅卯木星有力疏剋土氣；喜火生土、金洩土秀"
+      ],
+      "breakingConditions": [
+        "甲乙寅卯木星透干通根剋土破局",
+        "水星過重而無火土制化（土崩）"
+      ],
+      "rescueConditions": [
+        "微見一點木星虛浮被金制或合化（假稼穡）"
+      ],
+      "favorableUnfavorableSummary": "順土之敦厚旺勢，喜火暖生土、土助、金洩秀（土金毓秀）；最忌木星犯旺疏破。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "congge",
+      "name": "從革格",
+      "aliases": [
+        "金專旺格",
+        "金剛從革格"
+      ],
+      "category": "特別格局",
+      "subcategory": "專旺格（一行得氣）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "special_zhuanwang",
+        "dayMasters": [
+          "庚",
+          "辛"
+        ],
+        "dominantElement": "金",
+        "requiredMonthBranches": [
+          "申",
+          "酉",
+          "戌",
+          "巳",
+          "丑"
+        ],
+        "branchFormations": [
+          "申酉戌三會金局",
+          "巳酉丑三合金局"
+        ],
+        "minDominantSupportRatio": 0.75,
+        "forbiddenElements": [
+          "火"
+        ],
+        "allowedHelperElements": [
+          "土",
+          "水"
+        ]
+      },
+      "formationConditions": [
+        "日干為庚金或辛金，生於金旺之月（申酉為主，巳丑戌成金局亦可）",
+        "地支見巳酉丑三合金局或申酉戌三會金局",
+        "四柱不見丙丁巳午火星有力剋金（註：巳酉丑合局中之巳火已合從金勢，不以破論）；喜土生金、水洩秀（金白水清）"
+      ],
+      "breakingConditions": [
+        "丙丁午火透干通根直剋金局（犯旺）",
+        "木財過重無水通關而逆金勢"
+      ],
+      "rescueConditions": [
+        "微見一點火星無根被水制或合去（假從革）"
+      ],
+      "favorableUnfavorableSummary": "順金之肅殺專旺，喜土生金、金助、水洩秀（金白水清）；最忌火星犯旺破局。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "runxia",
+      "name": "潤下格",
+      "aliases": [
+        "水專旺格"
+      ],
+      "category": "特別格局",
+      "subcategory": "專旺格（一行得氣）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別細則來源待核。",
+      "detectionRules": {
+        "type": "special_zhuanwang",
+        "dayMasters": [
+          "壬",
+          "癸"
+        ],
+        "dominantElement": "水",
+        "requiredMonthBranches": [
+          "亥",
+          "子",
+          "丑",
+          "申",
+          "辰"
+        ],
+        "branchFormations": [
+          "亥子丑三會水局",
+          "申子辰三合水局"
+        ],
+        "minDominantSupportRatio": 0.75,
+        "forbiddenElements": [
+          "土"
+        ],
+        "allowedHelperElements": [
+          "金",
+          "木"
+        ]
+      },
+      "formationConditions": [
+        "日干為壬水或癸水，生於水旺之月（亥子為主，申辰丑成水局亦可）",
+        "地支見申子辰三合水局或亥子丑三會水局",
+        "四柱不見戊己辰戌丑未燥土有力剋水（申子辰中之辰、亥子丑中之丑已從水勢）；喜金生水、木洩水秀"
+      ],
+      "breakingConditions": [
+        "戊己戌未燥土透干通根逆激水勢（犯旺）",
+        "重火無木通關而與水交戰"
+      ],
+      "rescueConditions": [
+        "微見一點土星虛浮無根被木制或合去（假潤下）"
+      ],
+      "favorableUnfavorableSummary": "順水之潤下奔流，喜金發水源、水助、木洩秀；最忌燥土犯旺激怒。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "congwang",
+      "name": "從旺格",
+      "aliases": [
+        "從比劫格"
+      ],
+      "category": "特別格局",
+      "subcategory": "從格（強極從旺）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；從旺與專旺、從強之細分名稱及原書條文待核。",
+      "detectionRules": {
+        "type": "special_cong_strong",
+        "focusTenGods": [
+          "比肩",
+          "劫財"
+        ],
+        "secondaryTenGods": [
+          "正印",
+          "偏印",
+          "食神",
+          "傷官"
+        ],
+        "conditions": [
+          "日主得令且滿盤比劫林立（比劫力量大於印星），不構成五專旺地支三合／三會全局但旺極無可剋制",
+          "四柱無官殺有力剋身，無重財破印逆旺",
+          "真從旺：全盤純比劫印星（或微帶食傷順洩）；假從旺：微見一點官殺或財星虛浮無根被合剋"
+        ]
+      },
+      "formationConditions": [
+        "日主極旺，比劫成群佔全盤絕大多數力量",
+        "無有力官殺犯旺，無有力財星激比劫"
+      ],
+      "breakingConditions": [
+        "行運或原局見有力官殺直犯旺神",
+        "見無食傷通關之財星引發群比爭財"
+      ],
+      "rescueConditions": [
+        "見食神傷官順洩旺氣並化比生財"
+      ],
+      "favorableUnfavorableSummary": "旺極宜順不宜逆，喜比劫、印星助旺或食傷吐秀；忌官殺犯旺與無護之財星。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "congqiang",
+      "name": "從強格",
+      "aliases": [
+        "從印格"
+      ],
+      "category": "特別格局",
+      "subcategory": "從格（強極從印）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；從強與從旺之區分細則原書待核。",
+      "detectionRules": {
+        "type": "special_cong_strong",
+        "focusTenGods": [
+          "正印",
+          "偏印"
+        ],
+        "secondaryTenGods": [
+          "比肩",
+          "劫財"
+        ],
+        "conditions": [
+          "日主得印星當令或印星成局（印星力量大於比劫），滿盤印比生扶而旺極",
+          "四柱無有力財星破印，無重食傷洩身逆印",
+          "真從強：純印比無財官破格（見微官生印亦可）；假從強：微見財星虛浮無根或被比劫制合"
+        ]
+      },
+      "formationConditions": [
+        "印星當令成勢、比劫輔之，日主強極無可逆",
+        "無財星有力壞印"
+      ],
+      "breakingConditions": [
+        "財星透干通根直破印星（犯旺）",
+        "食傷過重與印星交戰"
+      ],
+      "rescueConditions": [
+        "見官殺化財生印，或比劫制財護印"
+      ],
+      "favorableUnfavorableSummary": "順印比之強勢，喜印星、比劫及官殺（生印）；最忌財星破印犯旺。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "congcai",
+      "name": "從財格",
+      "aliases": [
+        "棄命從財格"
+      ],
+      "category": "特別格局",
+      "subcategory": "從格（棄命從弱）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；真從與假從門檻原書細則待核。",
+      "detectionRules": {
+        "type": "special_cong_weak",
+        "targetGroup": [
+          "正財",
+          "偏財"
+        ],
+        "supportingGroup": [
+          "食神",
+          "傷官",
+          "正官",
+          "七殺"
+        ],
+        "conditions": [
+          "日主失令且四柱地支無本氣根（真從財：全盤無比劫印星生扶；假從財：至多一處微根被合沖剋盡，或虛浮印比被財制盡）",
+          "財星當令或成局，力量為全盤主導（可兼食傷生財，或見官殺護財但財為主）",
+          "陰干較易從，陽干需絕無一絲強根方可論真從"
+        ]
+      },
+      "formationConditions": [
+        "日主極弱無依，不得不棄命從財",
+        "財星當令成勢，得食傷生財則財源不絕，得官殺則護財防比劫"
+      ],
+      "breakingConditions": [
+        "原局或歲運見有力比劫爭財，或見有力印星生身破從（反局）"
+      ],
+      "rescueConditions": [
+        "假從財見微比劫而得官殺制之、食傷化之"
+      ],
+      "favorableUnfavorableSummary": "棄命從財，喜食傷生財、財星旺地及適度官殺護財；最忌比劫與印星扶身破格。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "congguan",
+      "name": "從官格",
+      "aliases": [
+        "棄命從官格"
+      ],
+      "category": "特別格局",
+      "subcategory": "從格（棄命從弱）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；從官與從殺合論或分論之原書節名待核。",
+      "detectionRules": {
+        "type": "special_cong_weak",
+        "targetGroup": [
+          "正官"
+        ],
+        "supportingGroup": [
+          "正財",
+          "偏財"
+        ],
+        "conditions": [
+          "日主失令且無本氣根（真從無比印，假從微根被破）",
+          "正官當令或成局為主導，兼得財星生官",
+          "四柱不見有力食傷剋官，不見有力印星洩官生身"
+        ]
+      },
+      "formationConditions": [
+        "日主極弱無根，正官旺極成勢且有財星生助",
+        "無傷官破官、無印比扶身"
+      ],
+      "breakingConditions": [
+        "傷官透干通根剋官（犯官星）",
+        "印星有力化官生身或比劫幫身破從"
+      ],
+      "rescueConditions": [
+        "見財星化食傷生官、制印護從"
+      ],
+      "favorableUnfavorableSummary": "棄命從官，最喜財星生官、官星旺地；忌食傷剋官及印比扶身破從。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "congsha",
+      "name": "從殺格",
+      "aliases": [
+        "棄命從殺格",
+        "從煞格"
+      ],
+      "category": "特別格局",
+      "subcategory": "從格（棄命從弱）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與真假細則待核。",
+      "detectionRules": {
+        "type": "special_cong_weak",
+        "targetGroup": [
+          "七殺"
+        ],
+        "supportingGroup": [
+          "正財",
+          "偏財",
+          "正官"
+        ],
+        "conditions": [
+          "日主失令且無本氣根（真從無比印，假從微根被破）",
+          "七殺當令或地支成殺局為主導，得財星滋殺更真",
+          "四柱無食傷制殺、無印星化殺生身"
+        ]
+      },
+      "formationConditions": [
+        "日主極弱無依，七殺獨旺成勢且有財生殺",
+        "絕無食神傷官逆殺、無印比扶身"
+      ],
+      "breakingConditions": [
+        "食傷透干有力制殺（逆從勢）",
+        "印星有力化殺生身或比劫通根破從"
+      ],
+      "rescueConditions": [
+        "見財星制印、化食傷生殺"
+      ],
+      "favorableUnfavorableSummary": "棄命從殺，喜財滋殺、殺旺鄉；最忌食傷逆殺與印比幫身破從。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "conger",
+      "name": "從兒格",
+      "aliases": [
+        "從食傷格"
+      ],
+      "category": "特別格局",
+      "subcategory": "從格（棄命從洩）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書節名與個別條文待核。",
+      "detectionRules": {
+        "type": "special_cong_weak",
+        "targetGroup": [
+          "食神",
+          "傷官"
+        ],
+        "supportingGroup": [
+          "正財",
+          "偏財",
+          "比肩",
+          "劫財"
+        ],
+        "conditions": [
+          "日主失令且無印星破食傷（從兒格不嚴忌一點比劫助洩，但日主須受食傷猛洩成勢）",
+          "月令為食神或傷官且地支成食傷局，四柱食傷力量佔主導",
+          "最喜見財星（「只要吾兒又見兒」），忌見印星奪食與官殺逆洩"
+        ]
+      },
+      "formationConditions": [
+        "食傷當令成局，我生之兒氣勢獨旺",
+        "四柱見財星引通食傷之氣為上格，無印星剋傷食、無官殺破格"
+      ],
+      "breakingConditions": [
+        "正偏印有力剋制食傷（逆兒）",
+        "官殺有力與食傷交戰"
+      ],
+      "rescueConditions": [
+        "見財星制印護食傷"
+      ],
+      "favorableUnfavorableSummary": "從兒格喜食傷、財星（吾兒又見兒）及適度比劫助洩；最忌印星奪食與官殺相激。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "congshi",
+      "name": "從勢格",
+      "aliases": [
+        "從弱格"
+      ],
+      "category": "特別格局",
+      "subcategory": "從格（棄命從勢）",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；原書是否單列「從勢格」或歸入「從格」待核。",
+      "detectionRules": {
+        "type": "special_cong_weak",
+        "targetGroup": [
+          "正財",
+          "偏財",
+          "正官",
+          "七殺",
+          "食神",
+          "傷官"
+        ],
+        "conditions": [
+          "日主失令且四柱無根無印比生扶（或微根盡破）",
+          "財、官殺、食傷三者（或財官、財食傷）並旺且無單一十神獨佔壓倒優勢，但整體氣勢順生流通（如食傷生財、財生官殺）"
+        ]
+      },
+      "formationConditions": [
+        "日主極弱無依，外勢（財官食傷）並旺且以財星居中通關、不相戰剋"
+      ],
+      "breakingConditions": [
+        "印星或比劫有力扶身破從",
+        "食傷與官殺無財通關而直接交戰"
+      ],
+      "rescueConditions": [
+        "見財星通關食傷與官殺，使全局氣勢歸一"
+      ],
+      "favorableUnfavorableSummary": "從勢格重在順應全局流轉之勢，最喜財星通關，視局中最強之勢助之；最忌印比扶身破局。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "huaqi_tu",
+      "name": "甲己化土格",
+      "aliases": [
+        "化土格"
+      ],
+      "category": "特別格局",
+      "subcategory": "化氣格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；真化／假化原書細則待核。",
+      "detectionRules": {
+        "type": "special_huaqi",
+        "dayMasters": [
+          "甲",
+          "己"
+        ],
+        "partnerStems": {
+          "甲": "己",
+          "己": "甲"
+        },
+        "transformedElement": "土",
+        "favorableMonths": [
+          "辰",
+          "戌",
+          "丑",
+          "未",
+          "巳",
+          "午"
+        ],
+        "forbiddenElements": [
+          "木"
+        ],
+        "conditions": [
+          "日干為甲見月干或時干己，或日干為己見月干或時干甲（緊貼相合，無爭合妒合）",
+          "生於辰戌丑未土月（或巳午火月助土），地支土旺成勢",
+          "四柱無甲乙寅卯木星有力破土（真化）；若有微木虛浮被制或月令非土而地支土火成局則論假化"
+        ]
+      },
+      "formationConditions": [
+        "甲己緊貼日干相合，化神土得月令或地支旺氣，無木剋化神、無爭合"
+      ],
+      "breakingConditions": [
+        "木星透干通根剋破化神土",
+        "見爭合妒合（如兩甲合一己或兩己合一甲）且無去留"
+      ],
+      "rescueConditions": [
+        "見火生土化木，或金制木護土（假化救應）"
+      ],
+      "favorableUnfavorableSummary": "化土成格以土為體，喜火生土、土助、金洩秀；最忌木星剋破化神及水木齊來。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "huaqi_jin",
+      "name": "乙庚化金格",
+      "aliases": [
+        "化金格"
+      ],
+      "category": "特別格局",
+      "subcategory": "化氣格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；真化／假化原書細則待核。",
+      "detectionRules": {
+        "type": "special_huaqi",
+        "dayMasters": [
+          "乙",
+          "庚"
+        ],
+        "partnerStems": {
+          "乙": "庚",
+          "庚": "乙"
+        },
+        "transformedElement": "金",
+        "favorableMonths": [
+          "申",
+          "酉",
+          "戌",
+          "丑",
+          "辰"
+        ],
+        "forbiddenElements": [
+          "火"
+        ],
+        "conditions": [
+          "日干為乙見月干或時干庚，或日干為庚見月干或時干乙（緊貼相合，無爭合）",
+          "生於申酉金月（或巳酉丑／申酉戌金局、濕土生金月），地支金旺",
+          "四柱無丙丁午火有力剋金（真化）；微火受制或月令非金而局成金旺論假化"
+        ]
+      },
+      "formationConditions": [
+        "乙庚緊貼日干相合，化神金當令成勢，無火星破化"
+      ],
+      "breakingConditions": [
+        "火星透干通根剋金破化",
+        "木氣過強反逆化金，或爭合妒合"
+      ],
+      "rescueConditions": [
+        "見土化火生金，或水制火洩秀"
+      ],
+      "favorableUnfavorableSummary": "化金成格以金為體，喜土生金、金助、水洩秀；最忌火星破化與木旺逆金。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "huaqi_shui",
+      "name": "丙辛化水格",
+      "aliases": [
+        "化水格"
+      ],
+      "category": "特別格局",
+      "subcategory": "化氣格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；真化／假化原書細則待核。",
+      "detectionRules": {
+        "type": "special_huaqi",
+        "dayMasters": [
+          "丙",
+          "辛"
+        ],
+        "partnerStems": {
+          "丙": "辛",
+          "辛": "丙"
+        },
+        "transformedElement": "水",
+        "favorableMonths": [
+          "亥",
+          "子",
+          "申",
+          "辰",
+          "丑"
+        ],
+        "forbiddenElements": [
+          "土"
+        ],
+        "conditions": [
+          "日干為丙見月干或時干辛，或日干為辛見月干或時干丙（緊貼相合，無爭合）",
+          "生於亥子水月（或申子辰／亥子丑水局、金水相生月），地支水旺",
+          "四柱無戊己戌未燥土有力剋水（真化）；微土受制或非水月而成水局論假化"
+        ]
+      },
+      "formationConditions": [
+        "丙辛緊貼日干相合，化神水當令成勢，無燥土破化"
+      ],
+      "breakingConditions": [
+        "土星透干通根剋破化神水",
+        "火旺助丙不肯從化，或爭合妒合"
+      ],
+      "rescueConditions": [
+        "見金化土生水，或木制土洩秀"
+      ],
+      "favorableUnfavorableSummary": "化水成格以水為體，喜金生水、水助、木洩秀；最忌燥土破化及強火反局。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "huaqi_mu",
+      "name": "丁壬化木格",
+      "aliases": [
+        "化木格"
+      ],
+      "category": "特別格局",
+      "subcategory": "化氣格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；真化／假化原書細則待核。",
+      "detectionRules": {
+        "type": "special_huaqi",
+        "dayMasters": [
+          "丁",
+          "壬"
+        ],
+        "partnerStems": {
+          "丁": "壬",
+          "壬": "丁"
+        },
+        "transformedElement": "木",
+        "favorableMonths": [
+          "寅",
+          "卯",
+          "亥",
+          "未",
+          "辰"
+        ],
+        "forbiddenElements": [
+          "金"
+        ],
+        "conditions": [
+          "日干為丁見月干或時干壬，或日干為壬見月干或時干丁（緊貼相合，無爭合）",
+          "生於寅卯木月（或亥卯未／寅卯辰木局、水木相生月），地支木旺",
+          "四柱無庚辛申酉金星有力剋木（真化）；微金受制或非木月而成木局論假化"
+        ]
+      },
+      "formationConditions": [
+        "丁壬緊貼日干相合，化神木當令成勢，無金星破化"
+      ],
+      "breakingConditions": [
+        "金星透干通根剋破化神木",
+        "火土燥烈或爭合妒合"
+      ],
+      "rescueConditions": [
+        "見水化金生木，或適度火洩秀"
+      ],
+      "favorableUnfavorableSummary": "化木成格以木為體，喜水生木、木助、火洩秀；最忌金星破化與燥土逆木。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "huaqi_huo",
+      "name": "戊癸化火格",
+      "aliases": [
+        "化火格"
+      ],
+      "category": "特別格局",
+      "subcategory": "化氣格",
+      "bookVolume": "中冊（推估，分冊切點來源待核）",
+      "bookChapters": [
+        "第十七章 格局的種類及其選定法",
+        "第二十三章 特別格局的成敗得失"
+      ],
+      "verificationStatus": "chapter_verified_details_pending",
+      "verificationNote": "章節已核實；真化／假化原書細則待核。",
+      "detectionRules": {
+        "type": "special_huaqi",
+        "dayMasters": [
+          "戊",
+          "癸"
+        ],
+        "partnerStems": {
+          "戊": "癸",
+          "癸": "戊"
+        },
+        "transformedElement": "火",
+        "favorableMonths": [
+          "巳",
+          "午",
+          "寅",
+          "戌",
+          "未"
+        ],
+        "forbiddenElements": [
+          "水"
+        ],
+        "conditions": [
+          "日干為戊見月干或時干癸，或日干為癸見月干或時干戊（緊貼相合，無爭合）",
+          "生於巳午火月（或寅午戌／巳午未火局、木火相生月），地支火旺",
+          "四柱無壬癸亥子水星有力剋火（真化）；微水受制或非火月而成火局論假化"
+        ]
+      },
+      "formationConditions": [
+        "戊癸緊貼日干相合，化神火當令成勢，無水星破化"
+      ],
+      "breakingConditions": [
+        "水星透干通根剋破化神火",
+        "濕土晦火或爭合妒合"
+      ],
+      "rescueConditions": [
+        "見木化水生火，或燥土制水護火"
+      ],
+      "favorableUnfavorableSummary": "化火成格以火為體，喜木生火、火助、土洩秀；最忌水星破化及寒濕晦火。",
+      "references": [
+        "http://www.wsdoc.cn/article.asp?id=4485"
+      ]
+    },
+    {
+      "id": "liangshen",
+      "name": "兩神成象格",
+      "aliases": [
+        "半壁格",
+        "兩氣成象格"
+      ],
+      "category": "特別格局",
+      "subcategory": "兩氣成象",
+      "bookVolume": "來源待核（推估見於第二十三章）",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：此格詳見《滴天髓》《命理約言》（均在吳氏自序所列輯錄古籍中），惟尚未核對《命理新論》原書確認是否單列一節。",
+      "detectionRules": {
+        "type": "special_liangshen",
+        "conditions": [
+          "四柱八字（天干與地支本氣）五行僅集中於兩種五行，且兩者字數／力量大體均停（如各佔3–5字、力量比約在 35:65 至 50:50 之間）",
+          "無第三種五行有力混雜破象",
+          "分「兩神相生」（木火、火土、土金、金水、水木）與「兩神相剋」（木土、火金、土水、金木、水火）兩型"
+        ]
+      },
+      "formationConditions": [
+        "五行止於二氣且力量均停，尤以兩神相生（如木火通明、金水涵秀）為清純上格",
+        "兩神相剋者須勢均力敵，行運最喜通關之五行"
+      ],
+      "breakingConditions": [
+        "第三種五行強勢介入破壞兩氣純粹，或一方過強壓倒另一方"
+      ],
+      "rescueConditions": [
+        "相剋兩神遇通關五行（如金木對峙遇水通關）轉戰為生"
+      ],
+      "favorableUnfavorableSummary": "兩神相生喜順洩或維持均勢，忌剋破母子；兩神相剋喜通關五行化解對峙。",
+      "references": [
+        "https://www.suanzhun.net/book/928.html",
+        "http://allantong2013.blogspot.com/2019/11/blog-post_71.html"
+      ]
+    },
+    {
+      "id": "feitian_luma",
+      "name": "飛天祿馬格",
+      "aliases": [],
+      "category": "傳統雜格／外格",
+      "subcategory": "暗沖祿馬類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：傳統《淵海子平》《三命通會》《神峰通考》名格；尚未核對《命理新論》原書是否收錄或批駁。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "dayPillars": [
+          "庚子",
+          "壬子",
+          "辛亥",
+          "癸亥"
+        ],
+        "conditions": [
+          "日柱為庚子、壬子（地支見多子，三子或二子以上暗沖午中丁己官財）或辛亥、癸亥（地支見多亥暗沖巳中丙戊官財）",
+          "四柱無明官殺填實，且無丑／寅等六合絆住子／亥（若有一字羈絆則不純）"
+        ]
+      },
+      "formationConditions": [
+        "重子沖午或重亥沖巳，四柱不見明官殺及填實之午巳，亦無六合絆沖支"
+      ],
+      "breakingConditions": [
+        "四柱明見午或巳（填實）、明見官殺混雜、或見丑合子／寅合亥羈絆"
+      ],
+      "rescueConditions": [
+        "歲運不逢填實與羈絆，反喜助沖支之旺鄉"
+      ],
+      "favorableUnfavorableSummary": "以暗沖引出官祿財馬為用，忌填實、羈絆與明官殺混局。",
+      "references": [
+        "https://blog.udn.com/DejaVu/3890422"
+      ]
+    },
+    {
+      "id": "daochong_luma",
+      "name": "倒沖祿馬格",
+      "aliases": [
+        "倒沖格"
+      ],
+      "category": "傳統雜格／外格",
+      "subcategory": "暗沖祿馬類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《淵海子平》《神峰通考》；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "dayPillars": [
+          "丙午",
+          "丁巳"
+        ],
+        "conditions": [
+          "日柱丙午且地支多午（暗沖子中癸水正官），或日柱丁巳且地支多巳（暗沖亥中壬水正官）",
+          "四柱無明水官殺、無子／亥填實、無未／申合絆午／巳"
+        ]
+      },
+      "formationConditions": [
+        "多午沖子或多巳沖亥，無填實、無合絆、無明官殺"
+      ],
+      "breakingConditions": [
+        "見子／亥填實、見未／申合絆、見明水官殺"
+      ],
+      "rescueConditions": [
+        "喜木火助旺以發沖勢"
+      ],
+      "favorableUnfavorableSummary": "火支重疊暗沖水官，喜木火扶旺，忌水填實及土金合絆。",
+      "references": [
+        "https://blog.udn.com/DejaVu/3890422"
+      ]
+    },
+    {
+      "id": "jinglancha",
+      "name": "井欄叉格",
+      "aliases": [
+        "井欄格"
+      ],
+      "category": "傳統雜格／外格",
+      "subcategory": "暗沖祿馬類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《淵海子平》《三命通會》；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "dayPillars": [
+          "庚申",
+          "庚子",
+          "庚辰"
+        ],
+        "conditions": [
+          "日干為庚（庚申、庚子、庚辰日），地支全申子辰水局或三申並見，暗沖寅午戌火土財官",
+          "四柱不見丙丁巳午填實，無寅午戌明現"
+        ]
+      },
+      "formationConditions": [
+        "庚日配申子辰全或三申，暗沖財官而無填實破格"
+      ],
+      "breakingConditions": [
+        "明見丙丁巳午寅戌填實，或見巳合申絆住沖神"
+      ],
+      "rescueConditions": [
+        "行金水旺運助其沖勢，或東南財官運發福"
+      ],
+      "favorableUnfavorableSummary": "庚金借水局／重申暗沖對宮財官，忌填實與合絆。",
+      "references": [
+        "https://blog.udn.com/DejaVu/3890422"
+      ]
+    },
+    {
+      "id": "liuyi_shugui",
+      "name": "六乙鼠貴格",
+      "aliases": [
+        "乙己鼠貴格"
+      ],
+      "category": "傳統雜格／外格",
+      "subcategory": "時上暗邀類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《淵海子平》《三命通會》；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "dayMasters": [
+          "乙"
+        ],
+        "hourPillars": [
+          "丙子"
+        ],
+        "conditions": [
+          "日干為乙木，時柱為丙子（子為鼠，乙木天乙貴人在子，且子暗遙合申中庚金正官）",
+          "四柱不見庚辛申酉明官殺，不見午沖子、丑合子、未穿子"
+        ]
+      },
+      "formationConditions": [
+        "乙日丙子時，無明官殺、無午沖丑合破子"
+      ],
+      "breakingConditions": [
+        "見庚辛申酉明官殺，或見午沖子、丑合子"
+      ],
+      "rescueConditions": [
+        "喜木火生扶，忌金官填實與午丑破子"
+      ],
+      "favorableUnfavorableSummary": "以時支子貴暗邀官星，貴在清純不見明官與沖合破子。",
+      "references": [
+        "https://blog.udn.com/DejaVu/3890422"
+      ]
+    },
+    {
+      "id": "renqi_longbei",
+      "name": "壬騎龍背格",
+      "aliases": [],
+      "category": "傳統雜格／外格",
+      "subcategory": "暗沖祿馬類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《淵海子平》《三命通會》；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "dayPillars": [
+          "壬辰"
+        ],
+        "conditions": [
+          "日柱為壬辰，地支多辰（重辰暗沖戌中丁戊財官）或地支多寅（寅字多主富，辰字多主貴）",
+          "四柱不見戌字填實、不見酉合辰絆住沖神"
+        ]
+      },
+      "formationConditions": [
+        "壬辰日配重辰（或重寅），無戌填實與酉合絆"
+      ],
+      "breakingConditions": [
+        "見戌填實、見酉合辰、或丙丁戊己明透破純"
+      ],
+      "rescueConditions": [
+        "喜水木運助局"
+      ],
+      "favorableUnfavorableSummary": "壬辰日借辰龍暗沖戌庫財官，忌戌填實與酉合絆。",
+      "references": [
+        "https://blog.udn.com/DejaVu/3890422"
+      ]
+    },
+    {
+      "id": "jinshen",
+      "name": "金神格",
+      "aliases": [],
+      "category": "傳統雜格／外格",
+      "subcategory": "時柱特格類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《三命通會》《神峰通考》；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "dayMasters": [
+          "甲",
+          "己"
+        ],
+        "hourPillars": [
+          "乙丑",
+          "己巳",
+          "癸酉"
+        ],
+        "conditions": [
+          "時柱為乙丑、己巳或癸酉（傳統以甲日、己日見之最正，亦有兼論他日者）",
+          "四柱或月令見火局制伏金神（「金神入火鄉，富貴天下響」）"
+        ]
+      },
+      "formationConditions": [
+        "時柱見乙丑／己巳／癸酉（尤以甲、己日），命局或行運得火制金"
+      ],
+      "breakingConditions": [
+        "金水過旺全無火制，或遇水鄉破火"
+      ],
+      "rescueConditions": [
+        "行南方木火運制伏金神"
+      ],
+      "favorableUnfavorableSummary": "金神性剛烈，非火不能鍛鍊成器，喜木火鄉，忌寒水晦火。",
+      "references": [
+        "https://blog.udn.com/article/article_print.jsp?uid=DejaVu&f_ART_ID=4305434"
+      ]
+    },
+    {
+      "id": "kuigang",
+      "name": "魁罡格",
+      "aliases": [],
+      "category": "傳統雜格／外格",
+      "subcategory": "日柱特格類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《淵海子平》《三命通會》；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "dayPillars": [
+          "壬辰",
+          "庚戌",
+          "庚辰",
+          "戊戌"
+        ],
+        "conditions": [
+          "日柱為壬辰、庚戌、庚辰、戊戌四日之一",
+          "日主健旺（重見魁罡尤顯），傳統論魁罡忌見財官刑沖破格"
+        ]
+      },
+      "formationConditions": [
+        "四魁罡日且身旺，四柱無財官刑沖破局"
+      ],
+      "breakingConditions": [
+        "身弱或遇嚴重刑沖，見重財官破魁罡清氣"
+      ],
+      "rescueConditions": [
+        "行身旺印比運扶助"
+      ],
+      "favorableUnfavorableSummary": "魁罡性剛果決，喜身旺疊見，忌刑沖破害及身弱逢財官。",
+      "references": [
+        "https://zh.wikisource.org/zh-hant/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83/%E5%8D%B7%E5%85%AD"
+      ]
+    },
+    {
+      "id": "ride",
+      "name": "日德格",
+      "aliases": [],
+      "category": "傳統雜格／外格",
+      "subcategory": "日柱特格類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《三命通會》卷六；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "dayPillars": [
+          "甲寅",
+          "丙辰",
+          "戊辰",
+          "庚辰",
+          "壬戌"
+        ],
+        "conditions": [
+          "日柱為甲寅、丙辰、戊辰、庚辰、壬戌五日之一",
+          "身旺得地，四柱無刑沖破害及魁罡相混"
+        ]
+      },
+      "formationConditions": [
+        "五日德日主，身旺無刑沖、無官殺過重剋伐"
+      ],
+      "breakingConditions": [
+        "日支遭重刑沖、見魁罡混雜或身弱被財官剋破"
+      ],
+      "rescueConditions": [
+        "行身旺鄉助起日德"
+      ],
+      "favorableUnfavorableSummary": "日德主性格溫厚有福德，喜身旺平和，忌刑沖破害。",
+      "references": [
+        "https://zh.wikisource.org/zh-hant/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83/%E5%8D%B7%E5%85%AD"
+      ]
+    },
+    {
+      "id": "rigui",
+      "name": "日貴格",
+      "aliases": [],
+      "category": "傳統雜格／外格",
+      "subcategory": "日柱特格類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《三命通會》卷六；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "dayPillars": [
+          "丁酉",
+          "丁亥",
+          "癸巳",
+          "癸卯"
+        ],
+        "conditions": [
+          "日柱自坐天乙貴人：丁酉、丁亥、癸巳、癸卯四日之一",
+          "日支貴人不受刑沖空亡，且晝夜貴人得時（丁亥／癸巳宜夜生，丁酉／癸卯宜晝生）"
+        ]
+      },
+      "formationConditions": [
+        "四日貴日柱，日支不受刑沖空亡，財官印配合清純"
+      ],
+      "breakingConditions": [
+        "日支逢刑沖空亡，或官殺混雜破清"
+      ],
+      "rescueConditions": [
+        "貴人得生扶、合解刑沖"
+      ],
+      "favorableUnfavorableSummary": "日主自坐天乙貴人，喜清純中和、不受刑沖空亡。",
+      "references": [
+        "https://zh.wikisource.org/zh-hant/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83/%E5%8D%B7%E5%85%AD"
+      ]
+    },
+    {
+      "id": "liuyin_chaoyang",
+      "name": "六陰朝陽格",
+      "aliases": [],
+      "category": "傳統雜格／外格",
+      "subcategory": "時柱暗邀類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《淵海子平》《三命通會》；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "dayMasters": [
+          "辛"
+        ],
+        "hourPillars": [
+          "戊子"
+        ],
+        "conditions": [
+          "日干為辛金，時柱為戊子（子動生丙火正官，戊土印星輔之）",
+          "四柱不見丙丁巳午明官殺填實，不見午沖子、丑合子，忌多子（單子為貴）"
+        ]
+      },
+      "formationConditions": [
+        "辛日戊子時，單子無沖合、無明火官殺填實"
+      ],
+      "breakingConditions": [
+        "明見丙丁巳午官殺、見午沖子或丑合子、子字重疊"
+      ],
+      "rescueConditions": [
+        "喜土金水運生扶清純"
+      ],
+      "favorableUnfavorableSummary": "辛金以戊子時暗朝陽官，貴在單子清純，忌火填實與午丑破子。",
+      "references": [
+        "https://zh.wikisource.org/zh-hant/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83/%E5%8D%B7%E5%85%AD"
+      ]
+    },
+    {
+      "id": "gonglu_gonggui",
+      "name": "拱祿拱貴格",
+      "aliases": [
+        "拱祿格",
+        "拱貴格"
+      ],
+      "category": "傳統雜格／外格",
+      "subcategory": "夾拱暗邀類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《淵海子平》《三命通會》；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "gongLuPairs": [
+          {
+            "day": "癸亥",
+            "hour": "癸丑",
+            "arch": "子"
+          },
+          {
+            "day": "癸丑",
+            "hour": "癸亥",
+            "arch": "子"
+          },
+          {
+            "day": "丁巳",
+            "hour": "丁未",
+            "arch": "午"
+          },
+          {
+            "day": "己未",
+            "hour": "己巳",
+            "arch": "午"
+          },
+          {
+            "day": "戊辰",
+            "hour": "戊午",
+            "arch": "巳"
+          }
+        ],
+        "gongGuiPairs": [
+          {
+            "day": "甲申",
+            "hour": "甲戌",
+            "arch": "酉"
+          },
+          {
+            "day": "甲寅",
+            "hour": "甲子",
+            "arch": "丑"
+          },
+          {
+            "day": "戊申",
+            "hour": "戊午",
+            "arch": "未"
+          },
+          {
+            "day": "辛丑",
+            "hour": "辛卯",
+            "arch": "寅"
+          },
+          {
+            "day": "乙未",
+            "hour": "乙巳",
+            "arch": "午"
+          }
+        ],
+        "conditions": [
+          "日柱與時柱同干，且日支與時支虛夾拱出日主之祿神（拱祿）或官貴（拱貴）",
+          "四柱不見所拱之支填實，不見沖破所拱之支或空亡，且無官殺混雜"
+        ]
+      },
+      "formationConditions": [
+        "日時同干虛拱祿貴，不填實、不沖空、不見傷官破拱"
+      ],
+      "breakingConditions": [
+        "四柱明見所拱之支（填實）、見對沖所拱之支、或所拱支落空亡"
+      ],
+      "rescueConditions": [
+        "歲運避填實與對沖，喜身旺印財相輔"
+      ],
+      "favorableUnfavorableSummary": "日時同干夾拱祿貴之虛神，忌填實、忌空亡、忌對沖。",
+      "references": [
+        "https://zh.wikisource.org/zh-hant/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83/%E5%8D%B7%E5%85%AD"
+      ]
+    },
+    {
+      "id": "zaqi_caiguan",
+      "name": "雜氣財官格",
+      "aliases": [
+        "雜氣格",
+        "墓庫財官格"
+      ],
+      "category": "傳統雜格／外格",
+      "subcategory": "四季墓庫類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第十七章／第二十二章或第二十三章（歸類位置來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：《淵海子平》《三命通會》列雜氣財官格，而《子平真詮》改依透干歸入八正格；吳俊民原書歸法待核。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "requiredMonthBranches": [
+          "辰",
+          "戌",
+          "丑",
+          "未"
+        ],
+        "conditions": [
+          "生於辰、戌、丑、未四季墓庫之月（內藏本氣、中氣、餘氣三干）",
+          "月支所藏財星或官星透出天干（或得適度刑沖開庫，且日主健旺能任）"
+        ]
+      },
+      "formationConditions": [
+        "生於四季土月，庫中所藏財官印食透干清純有力，身能任之"
+      ],
+      "breakingConditions": [
+        "刑沖過重壞庫中用神，或透出過雜互相戰剋"
+      ],
+      "rescueConditions": [
+        "透干清純一位，輔以合解過度刑沖"
+      ],
+      "favorableUnfavorableSummary": "四季月藏干駁雜，貴在透干取清；透財論財、透官論官，身旺能任為美。",
+      "references": [
+        "https://zh.wikisource.org/zh-hant/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83/%E5%8D%B7%E5%85%AD"
+      ]
+    },
+    {
+      "id": "tianyuan_yiqi",
+      "name": "天元一氣格",
+      "aliases": [
+        "天干一字格"
+      ],
+      "category": "傳統雜格／外格",
+      "subcategory": "象形一氣類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《三命通會》；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "conditions": [
+          "年、月、日、時四柱天干完全相同（如四甲、四丙、四庚等）",
+          "地支不犯重刑沖且氣勢順暢（或配合財官食傷成大象）"
+        ]
+      },
+      "formationConditions": [
+        "四柱天干同為一字，地支清純有情"
+      ],
+      "breakingConditions": [
+        "地支嚴重刑沖戰剋，比劫過旺無財官食傷可用（又不成專旺）"
+      ],
+      "rescueConditions": [
+        "地支見食傷生財或官殺制比"
+      ],
+      "favorableUnfavorableSummary": "四干一字氣勢專一，須視地支配合論成敗，喜清純順氣，忌地支交戰。",
+      "references": [
+        "https://zh.wikisource.org/zh-hant/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83/%E5%8D%B7%E5%85%AD"
+      ]
+    },
+    {
+      "id": "dizhi_yiqi",
+      "name": "地支一氣格",
+      "aliases": [
+        "地支一字格",
+        "鳳凰支格"
+      ],
+      "category": "傳統雜格／外格",
+      "subcategory": "象形一氣類",
+      "bookVolume": "來源待核",
+      "bookChapters": [
+        "第二十三章 特別格局的成敗得失（收錄與否來源待核）"
+      ],
+      "verificationStatus": "unverified",
+      "verificationNote": "來源待核：見於《三命通會》；尚未核對《命理新論》原書。",
+      "detectionRules": {
+        "type": "misc_pattern",
+        "conditions": [
+          "年、月、日、時四柱地支完全相同（如四子、四寅、四午、四卯等）",
+          "天干順氣有情，無嚴重戰剋"
+        ]
+      },
+      "formationConditions": [
+        "四柱地支同為一字，氣專而清，天干配財官食印得宜"
+      ],
+      "breakingConditions": [
+        "天干戰剋混雜，或逢歲運大沖一氣之支（沖激群支）"
+      ],
+      "rescueConditions": [
+        "天干有通關之神順洩地支旺氣"
+      ],
+      "favorableUnfavorableSummary": "四支同字氣勢極專，忌對沖激變，喜順勢化洩或配合有情。",
+      "references": [
+        "https://zh.wikisource.org/zh-hant/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83/%E5%8D%B7%E5%85%AD"
+      ]
+    }
+  ]
+}
